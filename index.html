@@ -123,19 +123,34 @@
             box-shadow: 0 0 0 3px var(--accent-glow), 0 10px 28px -6px rgba(0, 0, 0, 0.6);
         }
 
-        /* ================= CẤP 1 (DANH MỤC GỐC) ================= */
-        .acc-l1 {
+        /* ================= CẤP 1 (DANH MỤC GỐC & NÚT MỞ THẲNG) ================= */
+        .acc-l1, .direct-l1 {
             background: var(--l1-bg);
             border: 1px solid var(--border-l1);
             border-radius: 16px;
             margin-bottom: 0.95rem;
             overflow: hidden;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
             box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.4);
         }
 
-        .acc-l1:hover {
-            border-color: rgba(148, 163, 184, 0.34);
+        .direct-l1 {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            padding: 1.05rem 1.25rem;
+            text-decoration: none;
+            color: var(--text-primary);
+        }
+
+        .acc-l1:hover, .direct-l1:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+        }
+
+        .direct-l1:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
         }
 
         .acc-l1.open {
@@ -148,7 +163,7 @@
             background: transparent;
             border: none;
             color: var(--text-primary);
-            padding: 1.1rem 1.25rem;
+            padding: 1.05rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -170,6 +185,25 @@
             display: flex;
             align-items: center;
             gap: 0.85rem;
+            min-width: 0;
+        }
+
+        .l1-title-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 0.15rem;
+        }
+
+        .l1-title {
+            font-size: 1.04rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .l1-sub {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: var(--text-secondary);
         }
 
         .cat-icon {
@@ -188,7 +222,7 @@
         .meta-right {
             display: flex;
             align-items: center;
-            gap: 0.7rem;
+            gap: 0.65rem;
             color: var(--text-secondary);
             font-size: 0.82rem;
             font-weight: 600;
@@ -320,7 +354,6 @@
             transition: all 0.18s ease;
         }
 
-        /* Phân biệt nhẹ thẻ file nằm ở Cấp 2 so với Cấp 3 */
         .tree-l2 > .file-row {
             background: #141d2f;
             border-color: rgba(148, 163, 184, 0.18);
@@ -358,7 +391,7 @@
             font-size: 0.69rem;
             font-weight: 700;
             letter-spacing: 0.04em;
-            padding: 0.2rem 0.48rem;
+            padding: 0.22rem 0.5rem;
             border-radius: 6px;
             text-transform: uppercase;
         }
@@ -376,12 +409,13 @@
             font-weight: 700;
             color: #060911;
             background: var(--accent);
-            padding: 0.36rem 0.75rem;
+            padding: 0.38rem 0.78rem;
             border-radius: 8px;
             transition: filter 0.15s ease;
         }
 
-        .file-row:hover .dl-btn { filter: brightness(1.12); }
+        .file-row:hover .dl-btn,
+        .direct-l1:hover .dl-btn { filter: brightness(1.12); }
 
         .empty-state {
             display: none;
@@ -404,8 +438,8 @@
             .tree-l2 { margin-left: 0.45rem; padding-left: 0.75rem; }
             .body-l2 { padding: 0.7rem 0.65rem; }
             .tree-l3 { margin-left: 0.35rem; padding-left: 0.7rem; }
-            .file-row { flex-direction: column; align-items: flex-start; }
-            .file-actions { width: 100%; justify-content: space-between; margin-top: 0.2rem; }
+            .file-row, .direct-l1 { flex-direction: column; align-items: flex-start; }
+            .file-actions, .direct-l1 .meta-right { width: 100%; justify-content: space-between; margin-top: 0.25rem; }
         }
     </style>
 </head>
@@ -414,7 +448,7 @@
         <header class="hero">
             <div class="pill-badge">CUKCUK Deployment Hub</div>
             <h1>Kho Bộ Cài &amp; Công Cụ Hỗ Trợ</h1>
-            <p class="subtitle">Bấm vào từng danh mục để mở rộng các cấp thư mục bên dưới hoặc gõ từ khóa tìm nhanh</p>
+            <p class="subtitle">Chọn danh mục bên dưới để mở rộng hoặc truy cập trực tiếp bộ cài đặt và thư mục tài nguyên</p>
         </header>
 
         <div class="search-wrap">
@@ -550,93 +584,62 @@
                 </div>
             </div>
 
-            <!-- 4. MẪU IN BILL THANH TOÁN -->
-            <div class="acc-l1">
-                <button class="btn-l1" onclick="toggleNode(this)">
-                    <span class="l1-left">
-                        <span class="cat-icon">🧾</span>
-                        <span>Mẫu in bill thanh toán</span>
+            <!-- 4. MẪU IN BILL THANH TOÁN (MỞ THẲNG) -->
+            <a href="https://drive.google.com/drive/folders/1tNlkPtK6FvhxrFDBgSR2NamPl_EgBX9s?usp=drive_link" target="_blank" rel="noopener" class="direct-l1">
+                <span class="l1-left">
+                    <span class="cat-icon">🧾</span>
+                    <span class="l1-title-wrap">
+                        <span class="l1-title">Mẫu in bill thanh toán</span>
                     </span>
-                    <span class="meta-right">
-                        <span class="count-pill">1 mục</span>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </span>
-                </button>
-                <div class="body-l1">
-                    <div class="tree-l2">
-                        <a href="https://drive.google.com/drive/folders/1tNlkPtK6FvhxrFDBgSR2NamPl_EgBX9s?usp=drive_link" target="_blank" rel="noopener" class="file-row">
-                            <span class="file-left"><span>📂</span> <span class="file-name">Mẫu in bill thanh toán</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+                </span>
+                <span class="meta-right">
+                    <span class="ext-tag ext-dir">DRIVE</span>
+                    <span class="dl-btn">Mở ↗</span>
+                </span>
+            </a>
 
-            <!-- 5. SQL -->
-            <div class="acc-l1">
-                <button class="btn-l1" onclick="toggleNode(this)">
-                    <span class="l1-left">
-                        <span class="cat-icon">🗄️</span>
-                        <span>SQL</span>
+            <!-- 5. SQL (MỞ THẲNG) -->
+            <a href="https://drive.google.com/drive/folders/16OI8DOY58DJi20j50Mx6CtJnX1HbvkOQ?usp=drive_link" target="_blank" rel="noopener" class="direct-l1">
+                <span class="l1-left">
+                    <span class="cat-icon">🗄️</span>
+                    <span class="l1-title-wrap">
+                        <span class="l1-title">SQL</span>
                     </span>
-                    <span class="meta-right">
-                        <span class="count-pill">1 mục</span>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </span>
-                </button>
-                <div class="body-l1">
-                    <div class="tree-l2">
-                        <a href="https://drive.google.com/drive/folders/16OI8DOY58DJi20j50Mx6CtJnX1HbvkOQ?usp=drive_link" target="_blank" rel="noopener" class="file-row">
-                            <span class="file-left"><span>📂</span> <span class="file-name">SQL</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+                </span>
+                <span class="meta-right">
+                    <span class="ext-tag ext-dir">DRIVE</span>
+                    <span class="dl-btn">Mở ↗</span>
+                </span>
+            </a>
 
-            <!-- 6. SỬA LỖI & XOÁ CACHE -->
-            <div class="acc-l1">
-                <button class="btn-l1" onclick="toggleNode(this)">
-                    <span class="l1-left">
-                        <span class="cat-icon">🛠️</span>
-                        <span>Sửa lỗi &amp; xoá cache</span>
+            <!-- 6. SỬA LỖI & XOÁ CACHE (MỞ THẲNG) -->
+            <a href="https://drive.google.com/drive/folders/1xCV8lHHu70hdSfoIFPycVXHqbDRbvR6f?usp=sharing" target="_blank" rel="noopener" class="direct-l1">
+                <span class="l1-left">
+                    <span class="cat-icon">🛠️</span>
+                    <span class="l1-title-wrap">
+                        <span class="l1-title">Sửa lỗi &amp; xoá cache</span>
                     </span>
-                    <span class="meta-right">
-                        <span class="count-pill">1 mục</span>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </span>
-                </button>
-                <div class="body-l1">
-                    <div class="tree-l2">
-                        <a href="https://drive.google.com/drive/folders/1xCV8lHHu70hdSfoIFPycVXHqbDRbvR6f?usp=sharing" target="_blank" rel="noopener" class="file-row">
-                            <span class="file-left"><span>📂</span> <span class="file-name">Sửa lỗi &amp; xoá cache</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+                </span>
+                <span class="meta-right">
+                    <span class="ext-tag ext-dir">DRIVE</span>
+                    <span class="dl-btn">Mở ↗</span>
+                </span>
+            </a>
 
-            <!-- 7. ULTRAVIEW CHO MACBOOK -->
-            <div class="acc-l1">
-                <button class="btn-l1" onclick="toggleNode(this)">
-                    <span class="l1-left">
-                        <span class="cat-icon">💻</span>
-                        <span>Ultraview cho Macbook</span>
+            <!-- 7. ULTRAVIEW CHO MACBOOK (TẢI THẲNG) -->
+            <a href="https://drive.google.com/file/d/10zjGbeVdvgL0-82F7v9miCMEup6_aYhc/view?usp=drive_link" target="_blank" rel="noopener" class="direct-l1">
+                <span class="l1-left">
+                    <span class="cat-icon">💻</span>
+                    <span class="l1-title-wrap">
+                        <span class="l1-title">Ultraview cho Macbook</span>
+                        <span class="l1-sub">MacViewer.dmg</span>
                     </span>
-                    <span class="meta-right">
-                        <span class="count-pill">1 mục</span>
-                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-                    </span>
-                </button>
-                <div class="body-l1">
-                    <div class="tree-l2">
-                        <a href="https://drive.google.com/file/d/10zjGbeVdvgL0-82F7v9miCMEup6_aYhc/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
-                            <span class="file-left"><span>💿</span> <span class="file-name">MacViewer.dmg</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-dmg">DMG</span><span class="dl-btn">Tải về ↗</span></span>
-                        </a>
-                    </div>
-                </div>
-            </div>
+                </span>
+                <span class="meta-right">
+                    <span class="ext-tag ext-dmg">DMG</span>
+                    <span class="dl-btn">Tải về ↗</span>
+                </span>
+            </a>
         </main>
 
         <div id="emptyState" class="empty-state">
@@ -651,7 +654,7 @@
 
         function filterTree() {
             const q = document.getElementById('search').value.trim().toLowerCase();
-            let totalVisibleL1 = 0;
+            let totalVisible = 0;
 
             document.querySelectorAll('.acc-l1').forEach(l1 => {
                 if (!q) {
@@ -662,13 +665,12 @@
                         l2.classList.remove('open');
                     });
                     l1.querySelectorAll('.file-row').forEach(row => row.style.display = '');
-                    totalVisibleL1++;
+                    totalVisible++;
                     return;
                 }
 
                 let l1Match = false;
 
-                // Kiểm tra các thư mục con Cấp 2
                 l1.querySelectorAll('.acc-l2').forEach(l2 => {
                     let l2Match = false;
                     l2.querySelectorAll('.file-row').forEach(row => {
@@ -685,7 +687,6 @@
                     }
                 });
 
-                // Kiểm tra các file nằm trực tiếp trong cây Cấp 2
                 l1.querySelectorAll('.tree-l2 > .file-row').forEach(row => {
                     const match = row.querySelector('.file-name').innerText.toLowerCase().includes(q);
                     row.style.display = match ? 'flex' : 'none';
@@ -695,13 +696,25 @@
                 l1.style.display = l1Match ? 'block' : 'none';
                 if (l1Match) {
                     l1.classList.add('open');
-                    totalVisibleL1++;
+                    totalVisible++;
                 } else {
                     l1.classList.remove('open');
                 }
             });
 
-            document.getElementById('emptyState').style.display = totalVisibleL1 === 0 ? 'block' : 'none';
+            document.querySelectorAll('.direct-l1').forEach(card => {
+                if (!q) {
+                    card.style.display = '';
+                    totalVisible++;
+                    return;
+                }
+                const text = card.querySelector('.l1-title-wrap').innerText.toLowerCase();
+                const match = text.includes(q);
+                card.style.display = match ? 'flex' : 'none';
+                if (match) totalVisible++;
+            });
+
+            document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
         }
     </script>
 </body>
