@@ -4,316 +4,650 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kho Tài Nguyên & Bộ Cài CUKCUK</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
-            --bg: #0f172a;
-            --card: #1e293b;
-            --card-inner: #162032;
-            --sub-box: #111927;
-            --text: #f8fafc;
-            --muted: #94a3b8;
+            --bg-base: #070b14;
+            --bg-surface: rgba(17, 24, 39, 0.78);
+            --bg-elevated: rgba(30, 41, 59, 0.65);
+            --bg-item: rgba(15, 23, 42, 0.85);
+            --border-subtle: rgba(148, 163, 184, 0.14);
+            --border-hover: rgba(56, 189, 248, 0.5);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
             --accent: #38bdf8;
-            --mark-bg: rgba(250, 204, 21, 0.14);
-            --mark-border: #eab308;
-            --mark-text: #fde047;
-            --border: #334155;
+            --accent-glow: rgba(56, 189, 248, 0.16);
+            --indigo: #818cf8;
         }
+
         * { box-sizing: border-box; }
+
         body {
-            font-family: system-ui, -apple-system, sans-serif;
-            background: var(--bg);
-            color: var(--text);
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-base);
+            background-image:
+                radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.12), transparent 35%),
+                radial-gradient(circle at 85% 20%, rgba(99, 102, 241, 0.12), transparent 35%),
+                radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.08), transparent 40%);
+            color: var(--text-primary);
             margin: 0;
-            padding: 2rem 1rem 4rem;
+            padding: 2.5rem 1rem 5rem;
+            min-height: 100vh;
             display: flex;
             justify-content: center;
+            -webkit-font-smoothing: antialiased;
         }
-        .container { max-width: 820px; width: 100%; }
-        h1 { text-align: center; margin: 0 0 0.4rem; color: var(--accent); font-size: 1.75rem; }
-        .sub { text-align: center; color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
+
+        .container {
+            max-width: 780px;
+            width: 100%;
+        }
+
+        /* Header */
+        .hero {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.35rem 0.85rem;
+            border-radius: 999px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            color: var(--accent);
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            margin-bottom: 0.85rem;
+        }
+
+        h1 {
+            margin: 0 0 0.5rem;
+            font-size: 2rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        /* Search Bar */
+        .search-wrap {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 1.1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+            display: flex;
+        }
+
         .search-box {
             width: 100%;
-            padding: 0.9rem 1.1rem;
-            border-radius: 12px;
-            border: 1px solid var(--border);
-            background: var(--card);
-            color: var(--text);
-            font-size: 1rem;
-            margin-bottom: 1.25rem;
-            outline: none;
-        }
-        .search-box:focus { border-color: var(--accent); }
-        .accordion {
-            background: var(--card);
-            border: 1px solid var(--border);
+            padding: 0.95rem 1.1rem 0.95rem 2.85rem;
             border-radius: 14px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.96rem;
+            outline: none;
+            transition: all 0.2s ease;
+            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.45);
+        }
+
+        .search-box::placeholder { color: var(--text-muted); }
+        .search-box:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-glow), 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+        }
+
+        /* Level 1 Accordion */
+        .acc-l1 {
+            background: var(--bg-surface);
+            backdrop-filter: blur(14px);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
             margin-bottom: 0.85rem;
             overflow: hidden;
-            transition: border-color 0.2s;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 20px -4px rgba(0, 0, 0, 0.35);
         }
-        .accordion:hover { border-color: #475569; }
-        .acc-header {
+
+        .acc-l1:hover {
+            border-color: rgba(148, 163, 184, 0.28);
+        }
+
+        .acc-l1.open {
+            border-color: rgba(56, 189, 248, 0.35);
+            box-shadow: 0 10px 30px -6px rgba(0, 0, 0, 0.5);
+        }
+
+        .btn-l1 {
             width: 100%;
             background: transparent;
             border: none;
-            color: var(--text);
-            padding: 1.05rem 1.25rem;
+            color: var(--text-primary);
+            padding: 1.1rem 1.25rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
             cursor: pointer;
-            font-size: 1.05rem;
+            font-family: inherit;
+            font-size: 1.03rem;
             font-weight: 700;
             text-align: left;
+            transition: background 0.18s ease;
         }
-        .acc-header:hover { background: rgba(255, 255, 255, 0.03); }
-        .acc-left { display: flex; align-items: center; gap: 0.75rem; }
-        .acc-right { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
-        .arrow { transition: transform 0.22s ease; display: inline-block; color: var(--accent); }
-        .accordion.open .arrow { transform: rotate(90deg); }
-        .acc-body {
+
+        .btn-l1:hover { background: rgba(255, 255, 255, 0.025); }
+
+        .l1-left {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+        }
+
+        .cat-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
+            border: 1px solid rgba(56, 189, 248, 0.22);
+            flex-shrink: 0;
+        }
+
+        .meta-right {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            color: var(--text-secondary);
+            font-size: 0.83rem;
+            font-weight: 600;
+        }
+
+        .count-pill {
+            background: rgba(148, 163, 184, 0.1);
+            border: 1px solid rgba(148, 163, 184, 0.15);
+            padding: 0.22rem 0.6rem;
+            border-radius: 999px;
+            color: var(--text-secondary);
+        }
+
+        .chevron {
+            width: 18px;
+            height: 18px;
+            color: var(--accent);
+            transition: transform 0.24s cubic-bezier(0.4, 0, 0.2, 1);
+            flex-shrink: 0;
+        }
+
+        .open > .btn-l1 .chevron,
+        .open > .btn-l2 .chevron {
+            transform: rotate(90deg);
+        }
+
+        .body-l1 {
             display: none;
             padding: 0.25rem 1.15rem 1.15rem;
-            border-top: 1px solid var(--border);
-            background: rgba(15, 23, 42, 0.35);
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(7, 11, 20, 0.35);
         }
-        .accordion.open .acc-body { display: grid; gap: 0.6rem; padding-top: 0.95rem; }
-        .row {
+
+        .acc-l1.open > .body-l1 {
+            display: grid;
+            gap: 0.6rem;
+            padding-top: 0.95rem;
+            animation: fadeSlide 0.2s ease;
+        }
+
+        /* Level 2 Accordion (Nested Folder) */
+        .acc-l2 {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .acc-l2.open {
+            border-color: rgba(56, 189, 248, 0.3);
+        }
+
+        .btn-l2 {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            padding: 0.85rem 1rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 0.75rem;
-            background: var(--card-inner);
-            border: 1px solid #273549;
-            border-radius: 10px;
-            padding: 0.75rem 1rem;
-            text-decoration: none;
-            color: var(--text);
-            transition: 0.16s ease;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            text-align: left;
+            transition: background 0.16s ease;
         }
-        .row:hover { border-color: var(--accent); transform: translateX(3px); }
-        .name { font-weight: 500; font-size: 0.95rem; word-break: break-word; }
-        .sub-folder {
-            background: var(--sub-box);
-            border: 1px solid #273549;
-            border-radius: 10px;
-            padding: 0.75rem 0.9rem;
-        }
-        .sub-folder-title {
-            font-size: 0.88rem;
-            font-weight: 700;
-            color: var(--accent);
-            margin-bottom: 0.55rem;
+
+        .btn-l2:hover { background: rgba(255, 255, 255, 0.03); }
+
+        .l2-left {
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.65rem;
         }
-        .sub-list { display: grid; gap: 0.5rem; }
-        .slot-tag {
-            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.76rem;
-            background: var(--mark-bg);
-            color: var(--mark-text);
-            border: 1px dashed var(--mark-border);
-            padding: 0.28rem 0.55rem;
-            border-radius: 6px;
-            white-space: nowrap;
+
+        .body-l2 {
+            display: none;
+            padding: 0.2rem 0.85rem 0.85rem;
+            border-top: 1px solid var(--border-subtle);
+            background: rgba(7, 11, 20, 0.4);
+        }
+
+        .acc-l2.open > .body-l2 {
+            display: grid;
+            gap: 0.5rem;
+            padding-top: 0.75rem;
+            animation: fadeSlide 0.18s ease;
+        }
+
+        /* Level 3 Download Row */
+        .file-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.85rem;
+            background: var(--bg-item);
+            border: 1px solid var(--border-subtle);
+            border-radius: 11px;
+            padding: 0.8rem 1rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.18s ease;
+        }
+
+        .file-row:hover {
+            border-color: var(--border-hover);
+            background: rgba(30, 41, 59, 0.9);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+        }
+
+        .file-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-width: 0;
+        }
+
+        .file-name {
+            font-size: 0.93rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            word-break: break-word;
+        }
+
+        .file-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
             flex-shrink: 0;
         }
-        @media (max-width: 600px) {
-            .row { flex-direction: column; align-items: flex-start; }
-            .slot-tag { white-space: normal; }
+
+        .ext-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            padding: 0.2rem 0.5rem;
+            border-radius: 6px;
+            text-transform: uppercase;
+        }
+
+        .ext-exe { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.25); }
+        .ext-zip { background: rgba(168, 85, 247, 0.12); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.25); }
+        .ext-dmg { background: rgba(244, 114, 182, 0.12); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.25); }
+        .ext-dir { background: rgba(250, 204, 21, 0.12); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.25); }
+
+        .dl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #070b14;
+            background: var(--accent);
+            padding: 0.38rem 0.75rem;
+            border-radius: 8px;
+            transition: filter 0.15s ease;
+        }
+
+        .file-row:hover .dl-btn { filter: brightness(1.1); }
+
+        .empty-state {
+            display: none;
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-secondary);
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 16px;
+        }
+
+        @keyframes fadeSlide {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 580px) {
+            h1 { font-size: 1.55rem; }
+            .file-row { flex-direction: column; align-items: flex-start; }
+            .file-actions { width: 100%; justify-content: space-between; margin-top: 0.2rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📦 Kho Tài Nguyên CUKCUK</h1>
-        <p class="sub">Bấm vào từng thư mục bên dưới để xổ danh sách file, hoặc gõ từ khóa để tìm nhanh</p>
-        <input type="text" id="search" class="search-box" placeholder="🔍 Tìm nhanh: R162, HRM, SQL, Xprinter, POS_Optimizer, MacViewer..." oninput="filterAll()">
+        <header class="hero">
+            <div class="pill-badge">CUKCUK Deployment Hub</div>
+            <h1>Kho Bộ Cài &amp; Công Cụ Hỗ Trợ</h1>
+            <p class="subtitle">Chọn danh mục bên dưới để mở rộng các thư mục con và tải trực tiếp bộ cài đặt</p>
+        </header>
 
-        <!-- 1. CUKCUK APP -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>📱</span> <span>1. CukCuk App</span></span>
-                <span class="acc-right"><span>5 mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <div class="sub-folder">
-                    <div class="sub-folder-title">📁 CUKCUK chấm công</div>
-                    <div class="sub-list">
-                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUKHRM_Setup_RC2.2.exe]" target="_blank" class="row">
-                            <span class="name">⚙️ CUKCUKHRM_Setup_RC2.2.exe</span>
-                            <span class="slot-tag">ĐIỀN LINK: CUKCUKHRM_Setup_RC2.2.exe</span>
-                        </a>
+        <div class="search-wrap">
+            <span class="search-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+            </span>
+            <input type="text" id="search" class="search-box" placeholder="Tìm nhanh bộ cài: CUKCUK.SERVER, HRM, Xprinter, G-printer, SQL, POS_Optimizer, MacViewer..." oninput="filterTree()">
+        </div>
+
+        <main id="tree">
+            <!-- 1. CUKCUK APP -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">📱</span>
+                        <span>CukCuk App</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">3 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <!-- Cấp 2: CUKCUK chấm công -->
+                    <div class="acc-l2">
+                        <button class="btn-l2" onclick="toggleNode(this)">
+                            <span class="l2-left"><span>📂</span> <span>CUKCUK chấm công</span></span>
+                            <span class="meta-right">
+                                <span class="count-pill">1 mục</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="body-l2">
+                            <a href="https://drive.google.com/file/d/1j1eEjhKRolLjR4exW_QjfS3XiRWVzVGN/view?usp=sharing" target="_blank" rel="noopener" class="file-row">
+                                <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUKHRM_Setup_RC2.2.exe</span></span>
+                                <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            </a>
+                        </div>
                     </div>
-                </div>
 
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> R160]" target="_blank" class="row">
-                    <span class="name">📁 R160</span>
-                    <span class="slot-tag">ĐIỀN LINK: R160</span>
-                </a>
-
-                <div class="sub-folder">
-                    <div class="sub-folder-title">📁 R162</div>
-                    <div class="sub-list">
-                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK.SERVER_Setup_R162.0.0.13.exe]" target="_blank" class="row">
-                            <span class="name">⚙️ CUKCUK.SERVER_Setup_R162.0.0.13.exe (Máy chủ)</span>
-                            <span class="slot-tag">ĐIỀN LINK: CUKCUK.SERVER_Setup_R162.0.0.13.exe</span>
-                        </a>
-                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK.VN_Setup_R162.0.0.24.exe]" target="_blank" class="row">
-                            <span class="name">⚙️ CUKCUK.VN_Setup_R162.0.0.24.exe (Máy trạm / Bán hàng)</span>
-                            <span class="slot-tag">ĐIỀN LINK: CUKCUK.VN_Setup_R162.0.0.24.exe</span>
-                        </a>
+                    <!-- Cấp 2: R162 -->
+                    <div class="acc-l2">
+                        <button class="btn-l2" onclick="toggleNode(this)">
+                            <span class="l2-left"><span>📂</span> <span>R162</span></span>
+                            <span class="meta-right">
+                                <span class="count-pill">2 mục</span>
+                                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                            </span>
+                        </button>
+                        <div class="body-l2">
+                            <a href="https://drive.google.com/file/d/11Yv7BwKqmpR9zSx5I3fZXpLnzPK8bKd2/view?usp=sharing" target="_blank" rel="noopener" class="file-row">
+                                <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.SERVER</span></span>
+                                <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            </a>
+                            <a href="https://drive.google.com/file/d/1z58ScsEZTLesYXoAWTuIzItI-U7PKlJ9/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                                <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.VN_Setup</span></span>
+                                <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            </a>
+                        </div>
                     </div>
+
+                    <!-- MISA SQL Installer.zip -->
+                    <a href="https://drive.google.com/file/d/1iCyI88bSu6IefJcEb0P8wV8z58n6n3o6/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>🗜️</span> <span class="file-name">MISA SQL Installer.zip</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-zip">ZIP</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
                 </div>
-
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> MISA SQL Installer.zip]" target="_blank" class="row">
-                    <span class="name">🗜️ MISA SQL Installer.zip</span>
-                    <span class="slot-tag">ĐIỀN LINK: MISA SQL Installer.zip</span>
-                </a>
             </div>
-        </div>
 
-        <!-- 2. DRIVER MÁY IN -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>🖨️</span> <span>2. Driver máy in</span></span>
-                <span class="acc-right"><span>5 mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Dự Phòng]" target="_blank" class="row">
-                    <span class="name">📁 Dự Phòng</span>
-                    <span class="slot-tag">ĐIỀN LINK: Dự Phòng</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Driver G-printer.exe]" target="_blank" class="row">
-                    <span class="name">⚙️ Driver G-printer.exe</span>
-                    <span class="slot-tag">ĐIỀN LINK: Driver G-printer.exe</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Hoa don Xprinter.exe]" target="_blank" class="row">
-                    <span class="name">⚙️ Hoa don Xprinter.exe</span>
-                    <span class="slot-tag">ĐIỀN LINK: Hoa don Xprinter.exe</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> HungThinhPOS-DriverTool.zip]" target="_blank" class="row">
-                    <span class="name">🗜️ HungThinhPOS-DriverTool.zip</span>
-                    <span class="slot-tag">ĐIỀN LINK: HungThinhPOS-DriverTool.zip</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Tem Xprinter]" target="_blank" class="row">
-                    <span class="name">📁 Tem Xprinter</span>
-                    <span class="slot-tag">ĐIỀN LINK: Tem Xprinter</span>
-                </a>
+            <!-- 2. DRIVER MÁY IN -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">🖨️</span>
+                        <span>Driver máy in</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">4 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/file/d/121z7dUi-MrqNodEnWxLsnv1JFQs0rt5a/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in hóa đơn Xprinter</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1covB4Xw6ZqcAL7oUscT7ZlhjIoJ9GYlV/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in tem nhãn Xprinter</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/1jGDWp_LAtXEKKOLWqOe1gJFYPqJ6zaqZ/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in G-printer</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                    <a href="https://drive.google.com/drive/folders/1ppNAFsffxgC5utiUocELBIuod1USlUaW?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>📂</span> <span class="file-name">Dự Phòng</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <!-- 3. MẪU IN BILL THANH TOÁN -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>🧾</span> <span>3. Mẫu in bill thanh toán</span></span>
-                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Mẫu in bill thanh toán]" target="_blank" class="row">
-                    <span class="name">📁 Mở thư mục Mẫu in bill thanh toán</span>
-                    <span class="slot-tag">ĐIỀN LINK: Mẫu in bill thanh toán</span>
-                </a>
+            <!-- 3. MẪU IN BILL THANH TOÁN -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">🧾</span>
+                        <span>Mẫu in bill thanh toán</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">1 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/drive/folders/1tNlkPtK6FvhxrFDBgSR2NamPl_EgBX9s?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>📂</span> <span class="file-name">Mẫu in bill thanh toán</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <!-- 4. SQL -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>🗄️</span> <span>4. SQL</span></span>
-                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> SQL]" target="_blank" class="row">
-                    <span class="name">📁 Mở thư mục SQL</span>
-                    <span class="slot-tag">ĐIỀN LINK: SQL</span>
-                </a>
+            <!-- 4. SQL -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">🗄️</span>
+                        <span>SQL</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">1 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/drive/folders/16OI8DOY58DJi20j50Mx6CtJnX1HbvkOQ?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>📂</span> <span class="file-name">SQL</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <!-- 5. SỬA LỖI & XOÁ CACHE -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>🛠️</span> <span>5. Sửa lỗi & xoá cache</span></span>
-                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> Sửa lỗi & xoá cache]" target="_blank" class="row">
-                    <span class="name">📁 Mở thư mục Sửa lỗi & xoá cache</span>
-                    <span class="slot-tag">ĐIỀN LINK: Sửa lỗi & xoá cache</span>
-                </a>
+            <!-- 5. SỬA LỖI & XOÁ CACHE -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">🛠️</span>
+                        <span>Sửa lỗi &amp; xoá cache</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">1 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/drive/folders/1xCV8lHHu70hdSfoIFPycVXHqbDRbvR6f?usp=sharing" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>📂</span> <span class="file-name">Sửa lỗi &amp; xoá cache</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <!-- 6. TỐI ƯU WINDOW -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>⚡</span> <span>6. Tối ưu Window</span></span>
-                <span class="acc-right"><span>3 mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> optimizerDuck-Windows-x64-2.29.0.exe]" target="_blank" class="row">
-                    <span class="name">⚙️ optimizerDuck-Windows-x64-2.29.0.exe</span>
-                    <span class="slot-tag">ĐIỀN LINK: optimizerDuck-Windows-x64-2.29.0.exe</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> POS_Optimizer_v5.1.exe]" target="_blank" class="row">
-                    <span class="name">⚙️ POS_Optimizer_v5.1.exe</span>
-                    <span class="slot-tag">ĐIỀN LINK: POS_Optimizer_v5.1.exe</span>
-                </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> POS_Optimizer_v5.1.zip]" target="_blank" class="row">
-                    <span class="name">🗜️ POS_Optimizer_v5.1.zip</span>
-                    <span class="slot-tag">ĐIỀN LINK: POS_Optimizer_v5.1.zip</span>
-                </a>
+            <!-- 6. TỐI ƯU WINDOW -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">⚡</span>
+                        <span>Tối ưu Window</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">2 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/file/d/1h854d2Z2_moYDfGxLGVlv1h6SUrxCZO_/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>⚙️</span> <span class="file-name">optimizerDuck-Windows-x64-2.29.0.exe</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                    <a href="https://drive.google.com/file/d/10-ytTGGzLv7AqvB43d1pL-mYV2RdCDRh/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>⚙️</span> <span class="file-name">POS_Optimizer_v5.1.exe</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                </div>
             </div>
-        </div>
 
-        <!-- 7. ULTRAVIEW CHO MACBOOK -->
-        <div class="accordion">
-            <button class="acc-header" onclick="toggleAcc(this)">
-                <span class="acc-left"><span>💻</span> <span>7. Ultraview cho Macbook</span></span>
-                <span class="acc-right"><span>1 mục</span> <span class="arrow">▶</span></span>
-            </button>
-            <div class="acc-body">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> MacViewer.dmg]" target="_blank" class="row">
-                    <span class="name">💿 MacViewer.dmg</span>
-                    <span class="slot-tag">ĐIỀN LINK: MacViewer.dmg</span>
-                </a>
+            <!-- 7. ULTRAVIEW CHO MACBOOK -->
+            <div class="acc-l1">
+                <button class="btn-l1" onclick="toggleNode(this)">
+                    <span class="l1-left">
+                        <span class="cat-icon">💻</span>
+                        <span>Ultraview cho Macbook</span>
+                    </span>
+                    <span class="meta-right">
+                        <span class="count-pill">1 mục</span>
+                        <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                    </span>
+                </button>
+                <div class="body-l1">
+                    <a href="https://drive.google.com/file/d/10zjGbeVdvgL0-82F7v9miCMEup6_aYhc/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
+                        <span class="file-left"><span>💿</span> <span class="file-name">MacViewer.dmg</span></span>
+                        <span class="file-actions"><span class="ext-tag ext-dmg">DMG</span><span class="dl-btn">Tải về ↗</span></span>
+                    </a>
+                </div>
             </div>
+        </main>
+
+        <div id="emptyState" class="empty-state">
+            Không tìm thấy bộ cài hoặc thư mục nào khớp với từ khóa của bạn.
         </div>
     </div>
 
     <script>
-        function toggleAcc(btn) {
+        function toggleNode(btn) {
             btn.parentElement.classList.toggle('open');
         }
 
-        function filterAll() {
+        function filterTree() {
             const q = document.getElementById('search').value.trim().toLowerCase();
-            document.querySelectorAll('.accordion').forEach(acc => {
+            let totalVisibleL1 = 0;
+
+            document.querySelectorAll('.acc-l1').forEach(l1 => {
                 if (!q) {
-                    acc.style.display = 'block';
-                    acc.classList.remove('open');
-                    acc.querySelectorAll('.row, .sub-folder').forEach(el => el.style.display = '');
+                    l1.style.display = 'block';
+                    l1.classList.remove('open');
+                    l1.querySelectorAll('.acc-l2').forEach(l2 => {
+                        l2.style.display = 'block';
+                        l2.classList.remove('open');
+                    });
+                    l1.querySelectorAll('.file-row').forEach(row => row.style.display = 'flex');
+                    totalVisibleL1++;
                     return;
                 }
 
-                let hasMatch = false;
-                acc.querySelectorAll('.row').forEach(row => {
-                    const match = row.innerText.toLowerCase().includes(q);
-                    row.style.display = match ? 'flex' : 'none';
-                    if (match) hasMatch = true;
+                let l1Match = false;
+
+                // Kiểm tra các mục cấp 2 bên trong cấp 1
+                l1.querySelectorAll('.acc-l2').forEach(l2 => {
+                    let l2Match = false;
+                    l2.querySelectorAll('.file-row').forEach(row => {
+                        const match = row.querySelector('.file-name').innerText.toLowerCase().includes(q);
+                        row.style.display = match ? 'flex' : 'none';
+                        if (match) l2Match = true;
+                    });
+                    l2.style.display = l2Match ? 'block' : 'none';
+                    if (l2Match) {
+                        l2.classList.add('open');
+                        l1Match = true;
+                    } else {
+                        l2.classList.remove('open');
+                    }
                 });
 
-                acc.querySelectorAll('.sub-folder').forEach(sf => {
-                    const visibleChild = Array.from(sf.querySelectorAll('.row')).some(r => r.style.display !== 'none');
-                    sf.style.display = visibleChild ? 'block' : 'none';
+                // Kiểm tra các file nằm trực tiếp trong cấp 1
+                Array.from(l1.querySelector('.body-l1').children).forEach(child => {
+                    if (child.classList.contains('file-row')) {
+                        const match = child.querySelector('.file-name').innerText.toLowerCase().includes(q);
+                        child.style.display = match ? 'flex' : 'none';
+                        if (match) l1Match = true;
+                    }
                 });
 
-                acc.style.display = hasMatch ? 'block' : 'none';
-                if (hasMatch) acc.classList.add('open');
+                l1.style.display = l1Match ? 'block' : 'none';
+                if (l1Match) {
+                    l1.classList.add('open');
+                    totalVisibleL1++;
+                } else {
+                    l1.classList.remove('open');
+                }
             });
+
+            document.getElementById('emptyState').style.display = totalVisibleL1 === 0 ? 'block' : 'none';
         }
     </script>
 </body>
