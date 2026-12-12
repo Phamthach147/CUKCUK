@@ -7,23 +7,115 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        (function () {
+            const saved = localStorage.getItem('cukcuk-theme') || 'auto';
+            const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const resolved = saved === 'auto' ? (sysDark ? 'dark' : 'light') : saved;
+            document.documentElement.setAttribute('data-theme', resolved);
+            document.documentElement.setAttribute('data-theme-mode', saved);
+        })();
+    </script>
     <style>
-        :root {
+        :root,
+        [data-theme="dark"] {
             --bg-base: #060911;
+            --bg-grad-1: rgba(56, 189, 248, 0.11);
+            --bg-grad-2: rgba(99, 102, 241, 0.11);
             --l1-bg: #111827;
-            --l1-header-open: rgba(56, 189, 248, 0.07);
+            --l1-header-open: rgba(56, 189, 248, 0.08);
+            --body-l1-bg: #0b101b;
             --l2-bg: #1b2538;
-            --l2-header-open: rgba(129, 140, 248, 0.09);
+            --l2-header-open: rgba(129, 140, 248, 0.1);
+            --body-l2-bg: #0d1424;
             --l3-bg: #0b111e;
+            --file-l2-bg: #141d2f;
+            --file-hover-bg: #1c2942;
+            --btn-hover-bg: rgba(255, 255, 255, 0.035);
             --border-l1: rgba(148, 163, 184, 0.2);
+            --border-l1-hover: rgba(56, 189, 248, 0.45);
             --border-l2: rgba(148, 163, 184, 0.18);
-            --border-l3: rgba(148, 163, 184, 0.14);
+            --border-l3: rgba(148, 163, 184, 0.15);
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --text-muted: #64748b;
             --accent: #38bdf8;
             --accent-l2: #818cf8;
-            --accent-glow: rgba(56, 189, 248, 0.16);
+            --accent-glow: rgba(56, 189, 248, 0.18);
+            --dl-btn-text: #060911;
+            --pill-bg: rgba(56, 189, 248, 0.1);
+            --pill-border: rgba(56, 189, 248, 0.26);
+            --count-bg: rgba(148, 163, 184, 0.1);
+            --count-border: rgba(148, 163, 184, 0.16);
+            --title-grad: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+            --shadow-card: 0 4px 18px -4px rgba(0, 0, 0, 0.45);
+            --shadow-open: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+
+            --exe-bg: rgba(56, 189, 248, 0.12);
+            --exe-color: #7dd3fc;
+            --exe-border: rgba(56, 189, 248, 0.26);
+
+            --zip-bg: rgba(168, 85, 247, 0.12);
+            --zip-color: #d8b4fe;
+            --zip-border: rgba(168, 85, 247, 0.26);
+
+            --dmg-bg: rgba(244, 114, 182, 0.12);
+            --dmg-color: #f9a8d4;
+            --dmg-border: rgba(244, 114, 182, 0.26);
+
+            --dir-bg: rgba(250, 204, 21, 0.12);
+            --dir-color: #fde047;
+            --dir-border: rgba(250, 204, 21, 0.26);
+        }
+
+        [data-theme="light"] {
+            --bg-base: #f1f5f9;
+            --bg-grad-1: rgba(2, 132, 199, 0.12);
+            --bg-grad-2: rgba(79, 70, 229, 0.1);
+            --l1-bg: #ffffff;
+            --l1-header-open: rgba(2, 132, 199, 0.06);
+            --body-l1-bg: #f8fafc;
+            --l2-bg: #ffffff;
+            --l2-header-open: rgba(79, 70, 229, 0.06);
+            --body-l2-bg: #f1f5f9;
+            --l3-bg: #ffffff;
+            --file-l2-bg: #ffffff;
+            --file-hover-bg: #f0f9ff;
+            --btn-hover-bg: rgba(15, 23, 42, 0.03);
+            --border-l1: rgba(15, 23, 42, 0.12);
+            --border-l1-hover: rgba(2, 132, 199, 0.5);
+            --border-l2: rgba(15, 23, 42, 0.13);
+            --border-l3: rgba(15, 23, 42, 0.11);
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --accent: #0284c7;
+            --accent-l2: #4f46e5;
+            --accent-glow: rgba(2, 132, 199, 0.16);
+            --dl-btn-text: #ffffff;
+            --pill-bg: rgba(2, 132, 199, 0.09);
+            --pill-border: rgba(2, 132, 199, 0.25);
+            --count-bg: rgba(15, 23, 42, 0.05);
+            --count-border: rgba(15, 23, 42, 0.1);
+            --title-grad: linear-gradient(135deg, #0f172a 25%, #0284c7 100%);
+            --shadow-card: 0 4px 16px -4px rgba(15, 23, 42, 0.08);
+            --shadow-open: 0 12px 28px -6px rgba(15, 23, 42, 0.13);
+
+            --exe-bg: rgba(2, 132, 199, 0.1);
+            --exe-color: #0369a1;
+            --exe-border: rgba(2, 132, 199, 0.25);
+
+            --zip-bg: rgba(126, 34, 206, 0.1);
+            --zip-color: #7e22ce;
+            --zip-border: rgba(126, 34, 206, 0.25);
+
+            --dmg-bg: rgba(190, 24, 93, 0.1);
+            --dmg-color: #be185d;
+            --dmg-border: rgba(190, 24, 93, 0.25);
+
+            --dir-bg: rgba(180, 83, 9, 0.1);
+            --dir-color: #b45309;
+            --dir-border: rgba(180, 83, 9, 0.25);
         }
 
         * { box-sizing: border-box; }
@@ -32,26 +124,58 @@
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-base);
             background-image:
-                radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.11), transparent 34%),
-                radial-gradient(circle at 88% 18%, rgba(99, 102, 241, 0.11), transparent 34%);
+                radial-gradient(circle at 12% 8%, var(--bg-grad-1), transparent 36%),
+                radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 36%);
             color: var(--text-primary);
             margin: 0;
-            padding: 2.5rem 1rem 5rem;
+            padding: 1.75rem 1rem 4rem;
             min-height: 100vh;
             display: flex;
             justify-content: center;
+            transition: background-color 0.25s ease, color 0.25s ease;
             -webkit-font-smoothing: antialiased;
         }
 
         .container {
             max-width: 800px;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Bar & Theme Switcher */
+        .top-bar {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 0.75rem;
+        }
+
+        .theme-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 999px;
+            background: var(--l1-bg);
+            border: 1px solid var(--border-l1);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: var(--shadow-card);
+            transition: all 0.2s ease;
+        }
+
+        .theme-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
         }
 
         /* Header */
         .hero {
             text-align: center;
-            margin-bottom: 2rem;
+            margin-bottom: 1.85rem;
         }
 
         .pill-badge {
@@ -60,8 +184,8 @@
             gap: 0.4rem;
             padding: 0.35rem 0.85rem;
             border-radius: 999px;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.26);
+            background: var(--pill-bg);
+            border: 1px solid var(--pill-border);
             color: var(--accent);
             font-size: 0.76rem;
             font-weight: 700;
@@ -75,7 +199,7 @@
             font-size: 2rem;
             font-weight: 800;
             letter-spacing: -0.025em;
-            background: linear-gradient(135deg, #ffffff 30%, #7dd3fc 100%);
+            background: var(--title-grad);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
@@ -114,13 +238,13 @@
             font-size: 0.95rem;
             outline: none;
             transition: all 0.2s ease;
-            box-shadow: 0 8px 24px -6px rgba(0, 0, 0, 0.5);
+            box-shadow: var(--shadow-card);
         }
 
         .search-box::placeholder { color: var(--text-muted); }
         .search-box:focus {
             border-color: var(--accent);
-            box-shadow: 0 0 0 3px var(--accent-glow), 0 10px 28px -6px rgba(0, 0, 0, 0.6);
+            box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-open);
         }
 
         /* ================= CẤP 1 (DANH MỤC GỐC & NÚT MỞ THẲNG) ================= */
@@ -130,8 +254,8 @@
             border-radius: 16px;
             margin-bottom: 0.95rem;
             overflow: hidden;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease;
-            box-shadow: 0 4px 18px -4px rgba(0, 0, 0, 0.4);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s ease, background-color 0.25s ease;
+            box-shadow: var(--shadow-card);
         }
 
         .direct-l1 {
@@ -145,17 +269,17 @@
         }
 
         .acc-l1:hover, .direct-l1:hover {
-            border-color: rgba(56, 189, 248, 0.45);
+            border-color: var(--border-l1-hover);
         }
 
         .direct-l1:hover {
             transform: translateY(-1px);
-            box-shadow: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+            box-shadow: var(--shadow-open);
         }
 
         .acc-l1.open {
-            border-color: rgba(56, 189, 248, 0.45);
-            box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+            border-color: var(--border-l1-hover);
+            box-shadow: var(--shadow-open);
         }
 
         .btn-l1 {
@@ -175,10 +299,10 @@
             transition: background 0.18s ease;
         }
 
-        .btn-l1:hover { background: rgba(255, 255, 255, 0.03); }
+        .btn-l1:hover { background: var(--btn-hover-bg); }
         .acc-l1.open > .btn-l1 {
             background: var(--l1-header-open);
-            border-bottom: 1px solid rgba(56, 189, 248, 0.22);
+            border-bottom: 1px solid var(--border-l1);
         }
 
         .l1-left {
@@ -214,8 +338,8 @@
             align-items: center;
             justify-content: center;
             font-size: 1.15rem;
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.16));
-            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.15));
+            border: 1px solid var(--pill-border);
             flex-shrink: 0;
         }
 
@@ -230,8 +354,8 @@
         }
 
         .count-pill {
-            background: rgba(148, 163, 184, 0.1);
-            border: 1px solid rgba(148, 163, 184, 0.16);
+            background: var(--count-bg);
+            border: 1px solid var(--count-border);
             padding: 0.22rem 0.62rem;
             border-radius: 999px;
             color: var(--text-secondary);
@@ -250,10 +374,10 @@
             transform: rotate(90deg);
         }
 
-        /* Vùng chứa Cấp 2: Lùi vào + đường dẫn cây thư mục màu xanh cyan */
+        /* Vùng chứa Cấp 2: Lùi vào + đường dẫn cây thư mục màu xanh */
         .body-l1 {
             display: none;
-            background: #0b101b;
+            background: var(--body-l1-bg);
             padding: 1rem 1.25rem 1.15rem 1.25rem;
         }
 
@@ -265,7 +389,7 @@
         .tree-l2 {
             margin-left: 1.15rem;
             padding-left: 1.25rem;
-            border-left: 2px solid rgba(56, 189, 248, 0.35);
+            border-left: 2px solid var(--accent);
             display: grid;
             gap: 0.7rem;
         }
@@ -277,12 +401,12 @@
             border-left: 3px solid var(--accent);
             border-radius: 12px;
             overflow: hidden;
-            box-shadow: 0 4px 12px -2px rgba(0, 0, 0, 0.35);
+            box-shadow: var(--shadow-card);
             transition: border-color 0.2s ease;
         }
 
         .acc-l2.open {
-            border-color: rgba(129, 140, 248, 0.45);
+            border-color: var(--accent-l2);
             border-left-color: var(--accent-l2);
         }
 
@@ -303,10 +427,10 @@
             transition: background 0.16s ease;
         }
 
-        .btn-l2:hover { background: rgba(255, 255, 255, 0.035); }
+        .btn-l2:hover { background: var(--btn-hover-bg); }
         .acc-l2.open > .btn-l2 {
             background: var(--l2-header-open);
-            border-bottom: 1px solid rgba(129, 140, 248, 0.2);
+            border-bottom: 1px solid var(--border-l2);
         }
 
         .l2-left {
@@ -319,10 +443,10 @@
             color: var(--accent-l2);
         }
 
-        /* Vùng chứa Cấp 3: Lùi sâu thêm + đường dẫn nét đứt màu tím indigo */
+        /* Vùng chứa Cấp 3: Lùi sâu thêm + đường dẫn nét đứt màu tím */
         .body-l2 {
             display: none;
-            background: #0d1424;
+            background: var(--body-l2-bg);
             padding: 0.85rem 0.95rem 0.95rem 0.95rem;
         }
 
@@ -334,7 +458,7 @@
         .tree-l3 {
             margin-left: 0.85rem;
             padding-left: 1.1rem;
-            border-left: 2px dashed rgba(129, 140, 248, 0.45);
+            border-left: 2px dashed var(--accent-l2);
             display: grid;
             gap: 0.55rem;
         }
@@ -355,15 +479,15 @@
         }
 
         .tree-l2 > .file-row {
-            background: #141d2f;
-            border-color: rgba(148, 163, 184, 0.18);
+            background: var(--file-l2-bg);
+            border-color: var(--border-l2);
         }
 
         .file-row:hover {
             border-color: var(--accent);
-            background: #1c2942;
+            background: var(--file-hover-bg);
             transform: translateX(3px);
-            box-shadow: 0 6px 16px -4px rgba(0, 0, 0, 0.45);
+            box-shadow: var(--shadow-card);
         }
 
         .file-left {
@@ -396,10 +520,10 @@
             text-transform: uppercase;
         }
 
-        .ext-exe { background: rgba(56, 189, 248, 0.12); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.26); }
-        .ext-zip { background: rgba(168, 85, 247, 0.12); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.26); }
-        .ext-dmg { background: rgba(244, 114, 182, 0.12); color: #f9a8d4; border: 1px solid rgba(244, 114, 182, 0.26); }
-        .ext-dir { background: rgba(250, 204, 21, 0.12); color: #fde047; border: 1px solid rgba(250, 204, 21, 0.26); }
+        .ext-exe { background: var(--exe-bg); color: var(--exe-color); border: 1px solid var(--exe-border); }
+        .ext-zip { background: var(--zip-bg); color: var(--zip-color); border: 1px solid var(--zip-border); }
+        .ext-dmg { background: var(--dmg-bg); color: var(--dmg-color); border: 1px solid var(--dmg-border); }
+        .ext-dir { background: var(--dir-bg); color: var(--dir-color); border: 1px solid var(--dir-border); }
 
         .dl-btn {
             display: inline-flex;
@@ -407,7 +531,7 @@
             gap: 0.35rem;
             font-size: 0.79rem;
             font-weight: 700;
-            color: #060911;
+            color: var(--dl-btn-text);
             background: var(--accent);
             padding: 0.38rem 0.78rem;
             border-radius: 8px;
@@ -415,7 +539,7 @@
         }
 
         .file-row:hover .dl-btn,
-        .direct-l1:hover .dl-btn { filter: brightness(1.12); }
+        .direct-l1:hover .dl-btn { filter: brightness(1.1); }
 
         .empty-state {
             display: none;
@@ -425,6 +549,34 @@
             background: var(--l1-bg);
             border: 1px dashed var(--border-l1);
             border-radius: 16px;
+        }
+
+        /* Footer Author Signature */
+        .author-footer {
+            margin-top: 2.5rem;
+            padding-top: 1.35rem;
+            border-top: 1px solid var(--border-l1);
+            text-align: center;
+        }
+
+        .author-card {
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.6rem 1.15rem;
+            border-radius: 999px;
+            background: var(--l1-bg);
+            border: 1px solid var(--border-l1);
+            box-shadow: var(--shadow-card);
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+        }
+
+        .author-name {
+            font-weight: 700;
+            color: var(--accent);
         }
 
         @keyframes fadeSlide {
@@ -440,11 +592,19 @@
             .tree-l3 { margin-left: 0.35rem; padding-left: 0.7rem; }
             .file-row, .direct-l1 { flex-direction: column; align-items: flex-start; }
             .file-actions, .direct-l1 .meta-right { width: 100%; justify-content: space-between; margin-top: 0.25rem; }
+            .author-card { border-radius: 14px; padding: 0.75rem 1rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
+        <div class="top-bar">
+            <button type="button" id="themeToggle" class="theme-btn" onclick="cycleTheme()" title="Chuyển chế độ giao diện">
+                <span id="themeIcon">🌓</span>
+                <span id="themeLabel">Theo hệ thống</span>
+            </button>
+        </div>
+
         <header class="hero">
             <div class="pill-badge">CUKCUK Deployment Hub</div>
             <h1>Kho Bộ Cài &amp; Công Cụ Hỗ Trợ</h1>
@@ -504,11 +664,11 @@
                             <div class="body-l2">
                                 <div class="tree-l3">
                                     <a href="https://drive.google.com/file/d/11Yv7BwKqmpR9zSx5I3fZXpLnzPK8bKd2/view?usp=sharing" target="_blank" rel="noopener" class="file-row">
-                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK MÁY CHỦ</span></span>
+                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.SERVER</span></span>
                                         <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
                                     </a>
                                     <a href="https://drive.google.com/file/d/1z58ScsEZTLesYXoAWTuIzItI-U7PKlJ9/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
-                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK BÁN HÀNG</span></span>
+                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.VN_Setup</span></span>
                                         <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
                                     </a>
                                 </div>
@@ -645,9 +805,54 @@
         <div id="emptyState" class="empty-state">
             Không tìm thấy bộ cài hoặc thư mục nào khớp với từ khóa của bạn.
         </div>
+
+        <footer class="author-footer">
+            <div class="author-card">
+                <span>✨</span>
+                <span class="author-name">Phạm Ngọc Thạch ONB GPBL HCM - Đẹp trai nhất Misa</span>
+            </div>
+        </footer>
     </div>
 
     <script>
+        const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function applyTheme(mode) {
+            const resolved = mode === 'auto' ? (themeMedia.matches ? 'dark' : 'light') : mode;
+            document.documentElement.setAttribute('data-theme', resolved);
+            document.documentElement.setAttribute('data-theme-mode', mode);
+
+            const iconEl = document.getElementById('themeIcon');
+            const labelEl = document.getElementById('themeLabel');
+            if (!iconEl || !labelEl) return;
+
+            if (mode === 'auto') {
+                iconEl.textContent = '🌓';
+                labelEl.textContent = 'Theo hệ thống';
+            } else if (mode === 'light') {
+                iconEl.textContent = '☀️';
+                labelEl.textContent = 'Giao diện sáng';
+            } else {
+                iconEl.textContent = '🌙';
+                labelEl.textContent = 'Giao diện tối';
+            }
+        }
+
+        function cycleTheme() {
+            const current = localStorage.getItem('cukcuk-theme') || 'auto';
+            const next = current === 'auto' ? 'light' : (current === 'light' ? 'dark' : 'auto');
+            localStorage.setItem('cukcuk-theme', next);
+            applyTheme(next);
+        }
+
+        themeMedia.addEventListener('change', () => {
+            if ((localStorage.getItem('cukcuk-theme') || 'auto') === 'auto') {
+                applyTheme('auto');
+            }
+        });
+
+        applyTheme(localStorage.getItem('cukcuk-theme') || 'auto');
+
         function toggleNode(btn) {
             btn.parentElement.classList.toggle('open');
         }
@@ -680,7 +885,6 @@
                 const l1TitleMatch = norm(l1.querySelector('.btn-l1 .l1-left').innerText).includes(q);
                 let l1Match = l1TitleMatch;
 
-                // Kiểm tra các thư mục con Cấp 2
                 l1.querySelectorAll('.acc-l2').forEach(l2 => {
                     const l2TitleMatch = norm(l2.querySelector('.btn-l2 .l2-left').innerText).includes(q);
                     let l2Match = l1TitleMatch || l2TitleMatch;
@@ -701,7 +905,6 @@
                     }
                 });
 
-                // Kiểm tra các file nằm trực tiếp ở Cấp 2
                 l1.querySelectorAll('.tree-l2 > .file-row').forEach(row => {
                     const fileMatch = norm(row.querySelector('.file-name').innerText).includes(q);
                     const showRow = l1TitleMatch || fileMatch;
