@@ -188,33 +188,3 @@
     </script>
 </body>
 </html>
-```[cite: 2, 3, 4, 5]
-
----
-
-### Cách điền link & kiểm tra nhanh
-
-<Steps>
-  <Step subtitle="Cho từng mục đánh dấu" title="Lấy link chuẩn từ Google Drive">
-    Chuột phải vào từng file hoặc thư mục con trên Google Drive > chọn **Chia sẻ** > **Sao chép đường liên kết**, đảm bảo phần **Quyền truy cập chung** đang là **Bất kỳ ai có đường liên kết** (hoặc phạm vi người dùng ông muốn chia sẻ).
-    *Verification:* Dán link vào một cửa sổ trình duyệt ẩn danh và thấy mở được đúng file hoặc thư mục đó mà không bị chặn quyền truy cập.
-  </Step>
-  <Step subtitle="Dùng Ctrl + H để tránh sót" title="Thay thế toàn bộ dấu đánh dấu trong index.html">
-    Mở `index.html` bằng trình soạn thảo code hoặc Notepad, bấm `Ctrl + H` để tìm từng cụm `[ĐIỀN LINK TẠI ĐÂY -> ...]` và dán link Drive thật vào giữa cặp dấu ngoặc kép của thuộc tính `href="..."`.
-    *Verification:* Bấm `Ctrl + F` tìm từ khóa `ĐIỀN LINK TẠI ĐÂY` và thấy kết quả trả về là `0` khớp.
-  </Step>
-  <Step subtitle="Kiểm tra giao diện và tìm kiếm" title="Mở file trực tiếp trên trình duyệt trước khi up Netlify">
-    Nhấp đúp vào file `index.html` để mở bằng Chrome, thử gõ chữ `Xprinter` hoặc `R162` vào ô tìm kiếm rồi bấm thử một nút link.
-    *Verification:* Ô tìm kiếm lọc đúng dòng tương ứng và bấm link mở sang đúng trang Google Drive.
-  </Step>
-</Steps>
-
-**Góc nhìn thực tế:** Trong mục `Tối ưu Window` có cả `POS_Optimizer_v5.1.exe` và `POS_Optimizer_v5.1.zip`[cite: 4]. Nếu hai file này là cùng một bản chỉ khác dạng nén, ông nên ghi chú rõ cái nào là bản giải nén chạy ngay và cái nào là file nén chống chặn trình duyệt/antivirus để người dùng đỡ tải nhầm cả hai.
-
-<ElicitationsGroup message="Nếu ông muốn làm tiếp phần này nhanh hơn:">
-  <Elicitation label="Bỏ nhãn đánh dấu" query="Giúp tôi xóa toàn bộ thẻ đánh dấu ĐIỀN LINK trên giao diện web để bản xuất ra trông gọn sạch hơn."/>
-  <Elicitation label="Thêm ghi chú từng file" query="Thêm dòng ghi chú ngắn mô tả công dụng cho từng file trong 4 mục này giúp tôi."/>
-  <Elicitation label="Kiểm tra khi bị chặn link" query="Nếu người dùng bấm vào link file .exe hoặc .zip trên Drive mà bị cảnh báo không quét được virus thì xử lý sao?"/>
-</ElicitationsGroup>
-
-<FollowUp label="Want me to add the remaining 3 folders from your first Drive list too?" query="Yes, add the remaining 3 folders from my first Drive list (Mẫu in bill thanh toán, SQL, and Sửa lỗi & xoá cache) into this HTML portal with link placeholders."/>
