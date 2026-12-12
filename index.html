@@ -3,12 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kho Bộ Cài & Công Cụ CUKCUK</title>
+    <title>Kho Tài Nguyên & Bộ Cài CUKCUK</title>
     <style>
         :root {
             --bg: #0f172a;
             --card: #1e293b;
-            --card-sub: #162032;
+            --card-inner: #162032;
+            --sub-box: #111927;
             --text: #f8fafc;
             --muted: #94a3b8;
             --accent: #38bdf8;
@@ -17,107 +18,170 @@
             --mark-text: #fde047;
             --border: #334155;
         }
+        * { box-sizing: border-box; }
         body {
             font-family: system-ui, -apple-system, sans-serif;
             background: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 2rem 1rem;
+            padding: 2rem 1rem 4rem;
             display: flex;
             justify-content: center;
         }
         .container { max-width: 820px; width: 100%; }
-        h1 { text-align: center; margin: 0 0 0.4rem; color: var(--accent); font-size: 1.7rem; }
+        h1 { text-align: center; margin: 0 0 0.4rem; color: var(--accent); font-size: 1.75rem; }
         .sub { text-align: center; color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
         .search-box {
             width: 100%;
-            padding: 0.85rem 1rem;
-            border-radius: 10px;
+            padding: 0.9rem 1.1rem;
+            border-radius: 12px;
             border: 1px solid var(--border);
             background: var(--card);
             color: var(--text);
             font-size: 1rem;
-            box-sizing: border-box;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             outline: none;
         }
         .search-box:focus { border-color: var(--accent); }
-        .group {
+        .accordion {
             background: var(--card);
             border: 1px solid var(--border);
             border-radius: 14px;
-            padding: 1.1rem;
-            margin-bottom: 1.25rem;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+            transition: border-color 0.2s;
         }
-        .group-title {
-            font-size: 1.1rem;
+        .accordion:hover { border-color: #475569; }
+        .acc-header {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            padding: 1.05rem 1.25rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.05rem;
             font-weight: 700;
-            color: var(--accent);
-            margin: 0 0 0.85rem;
-            padding-bottom: 0.5rem;
-            border-bottom: 1px solid var(--border);
+            text-align: left;
         }
-        .list { display: grid; gap: 0.6rem; }
+        .acc-header:hover { background: rgba(255, 255, 255, 0.03); }
+        .acc-left { display: flex; align-items: center; gap: 0.75rem; }
+        .acc-right { display: flex; align-items: center; gap: 0.75rem; color: var(--muted); font-size: 0.85rem; font-weight: 500; }
+        .arrow { transition: transform 0.22s ease; display: inline-block; color: var(--accent); }
+        .accordion.open .arrow { transform: rotate(90deg); }
+        .acc-body {
+            display: none;
+            padding: 0.25rem 1.15rem 1.15rem;
+            border-top: 1px solid var(--border);
+            background: rgba(15, 23, 42, 0.35);
+        }
+        .accordion.open .acc-body { display: grid; gap: 0.6rem; padding-top: 0.95rem; }
         .row {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
-            background: var(--card-sub);
+            gap: 0.75rem;
+            background: var(--card-inner);
             border: 1px solid #273549;
             border-radius: 10px;
             padding: 0.75rem 1rem;
             text-decoration: none;
             color: var(--text);
-            transition: 0.18s ease;
+            transition: 0.16s ease;
         }
         .row:hover { border-color: var(--accent); transform: translateX(3px); }
-        .name { font-weight: 500; font-size: 0.96rem; }
+        .name { font-weight: 500; font-size: 0.95rem; word-break: break-word; }
+        .sub-folder {
+            background: var(--sub-box);
+            border: 1px solid #273549;
+            border-radius: 10px;
+            padding: 0.75rem 0.9rem;
+        }
+        .sub-folder-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.55rem;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+        .sub-list { display: grid; gap: 0.5rem; }
         .slot-tag {
             font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             background: var(--mark-bg);
             color: var(--mark-text);
             border: 1px dashed var(--mark-border);
             padding: 0.28rem 0.55rem;
             border-radius: 6px;
             white-space: nowrap;
+            flex-shrink: 0;
+        }
+        @media (max-width: 600px) {
+            .row { flex-direction: column; align-items: flex-start; }
+            .slot-tag { white-space: normal; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <h1>📦 Kho Tài Nguyên CUKCUK</h1>
-        <p class="sub">Gõ từ khóa để lọc nhanh bộ cài, driver, tool tối ưu hoặc UltraViewer Mac</p>
-        <input type="text" id="search" class="search-box" placeholder="🔍 Tìm theo tên: R160, R162, SQL, Xprinter, POS_Optimizer, MacViewer..." oninput="filterRows()">
+        <p class="sub">Bấm vào từng thư mục bên dưới để xổ danh sách file, hoặc gõ từ khóa để tìm nhanh</p>
+        <input type="text" id="search" class="search-box" placeholder="🔍 Tìm nhanh: R162, HRM, SQL, Xprinter, POS_Optimizer, MacViewer..." oninput="filterAll()">
 
         <!-- 1. CUKCUK APP -->
-        <section class="group">
-            <h2 class="group-title">1. CukCuk App</h2>
-            <div class="list">
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK chấm công]" target="_blank" class="row">
-                    <span class="name">📁 CUKCUK chấm công</span>
-                    <span class="slot-tag">ĐIỀN LINK: CUKCUK chấm công</span>
-                </a>
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>📱</span> <span>1. CukCuk App</span></span>
+                <span class="acc-right"><span>5 mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
+                <div class="sub-folder">
+                    <div class="sub-folder-title">📁 CUKCUK chấm công</div>
+                    <div class="sub-list">
+                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUKHRM_Setup_RC2.2.exe]" target="_blank" class="row">
+                            <span class="name">⚙️ CUKCUKHRM_Setup_RC2.2.exe</span>
+                            <span class="slot-tag">ĐIỀN LINK: CUKCUKHRM_Setup_RC2.2.exe</span>
+                        </a>
+                    </div>
+                </div>
+
                 <a href="[ĐIỀN LINK TẠI ĐÂY -> R160]" target="_blank" class="row">
                     <span class="name">📁 R160</span>
                     <span class="slot-tag">ĐIỀN LINK: R160</span>
                 </a>
-                <a href="[ĐIỀN LINK TẠI ĐÂY -> R162]" target="_blank" class="row">
-                    <span class="name">📁 R162</span>
-                    <span class="slot-tag">ĐIỀN LINK: R162</span>
-                </a>
+
+                <div class="sub-folder">
+                    <div class="sub-folder-title">📁 R162</div>
+                    <div class="sub-list">
+                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK.SERVER_Setup_R162.0.0.13.exe]" target="_blank" class="row">
+                            <span class="name">⚙️ CUKCUK.SERVER_Setup_R162.0.0.13.exe (Máy chủ)</span>
+                            <span class="slot-tag">ĐIỀN LINK: CUKCUK.SERVER_Setup_R162.0.0.13.exe</span>
+                        </a>
+                        <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK.VN_Setup_R162.0.0.24.exe]" target="_blank" class="row">
+                            <span class="name">⚙️ CUKCUK.VN_Setup_R162.0.0.24.exe (Máy trạm / Bán hàng)</span>
+                            <span class="slot-tag">ĐIỀN LINK: CUKCUK.VN_Setup_R162.0.0.24.exe</span>
+                        </a>
+                    </div>
+                </div>
+
                 <a href="[ĐIỀN LINK TẠI ĐÂY -> MISA SQL Installer.zip]" target="_blank" class="row">
                     <span class="name">🗜️ MISA SQL Installer.zip</span>
                     <span class="slot-tag">ĐIỀN LINK: MISA SQL Installer.zip</span>
                 </a>
             </div>
-        </section>
+        </div>
 
         <!-- 2. DRIVER MÁY IN -->
-        <section class="group">
-            <h2 class="group-title">2. Driver máy in</h2>
-            <div class="list">
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>🖨️</span> <span>2. Driver máy in</span></span>
+                <span class="acc-right"><span>5 mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
                 <a href="[ĐIỀN LINK TẠI ĐÂY -> Dự Phòng]" target="_blank" class="row">
                     <span class="name">📁 Dự Phòng</span>
                     <span class="slot-tag">ĐIỀN LINK: Dự Phòng</span>
@@ -139,12 +203,57 @@
                     <span class="slot-tag">ĐIỀN LINK: Tem Xprinter</span>
                 </a>
             </div>
-        </section>
+        </div>
 
-        <!-- 3. TỐI ƯU WINDOW -->
-        <section class="group">
-            <h2 class="group-title">3. Tối ưu Window</h2>
-            <div class="list">
+        <!-- 3. MẪU IN BILL THANH TOÁN -->
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>🧾</span> <span>3. Mẫu in bill thanh toán</span></span>
+                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Mẫu in bill thanh toán]" target="_blank" class="row">
+                    <span class="name">📁 Mở thư mục Mẫu in bill thanh toán</span>
+                    <span class="slot-tag">ĐIỀN LINK: Mẫu in bill thanh toán</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 4. SQL -->
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>🗄️</span> <span>4. SQL</span></span>
+                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> SQL]" target="_blank" class="row">
+                    <span class="name">📁 Mở thư mục SQL</span>
+                    <span class="slot-tag">ĐIỀN LINK: SQL</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 5. SỬA LỖI & XOÁ CACHE -->
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>🛠️</span> <span>5. Sửa lỗi & xoá cache</span></span>
+                <span class="acc-right"><span>Thư mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Sửa lỗi & xoá cache]" target="_blank" class="row">
+                    <span class="name">📁 Mở thư mục Sửa lỗi & xoá cache</span>
+                    <span class="slot-tag">ĐIỀN LINK: Sửa lỗi & xoá cache</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- 6. TỐI ƯU WINDOW -->
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>⚡</span> <span>6. Tối ưu Window</span></span>
+                <span class="acc-right"><span>3 mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
                 <a href="[ĐIỀN LINK TẠI ĐÂY -> optimizerDuck-Windows-x64-2.29.0.exe]" target="_blank" class="row">
                     <span class="name">⚙️ optimizerDuck-Windows-x64-2.29.0.exe</span>
                     <span class="slot-tag">ĐIỀN LINK: optimizerDuck-Windows-x64-2.29.0.exe</span>
@@ -158,31 +267,52 @@
                     <span class="slot-tag">ĐIỀN LINK: POS_Optimizer_v5.1.zip</span>
                 </a>
             </div>
-        </section>
+        </div>
 
-        <!-- 4. ULTRAVIEW CHO MACBOOK -->
-        <section class="group">
-            <h2 class="group-title">4. Ultraview cho Macbook</h2>
-            <div class="list">
+        <!-- 7. ULTRAVIEW CHO MACBOOK -->
+        <div class="accordion">
+            <button class="acc-header" onclick="toggleAcc(this)">
+                <span class="acc-left"><span>💻</span> <span>7. Ultraview cho Macbook</span></span>
+                <span class="acc-right"><span>1 mục</span> <span class="arrow">▶</span></span>
+            </button>
+            <div class="acc-body">
                 <a href="[ĐIỀN LINK TẠI ĐÂY -> MacViewer.dmg]" target="_blank" class="row">
                     <span class="name">💿 MacViewer.dmg</span>
                     <span class="slot-tag">ĐIỀN LINK: MacViewer.dmg</span>
                 </a>
             </div>
-        </section>
+        </div>
     </div>
 
     <script>
-        function filterRows() {
+        function toggleAcc(btn) {
+            btn.parentElement.classList.toggle('open');
+        }
+
+        function filterAll() {
             const q = document.getElementById('search').value.trim().toLowerCase();
-            document.querySelectorAll('.group').forEach(group => {
-                let visibleInGroup = 0;
-                group.querySelectorAll('.row').forEach(row => {
+            document.querySelectorAll('.accordion').forEach(acc => {
+                if (!q) {
+                    acc.style.display = 'block';
+                    acc.classList.remove('open');
+                    acc.querySelectorAll('.row, .sub-folder').forEach(el => el.style.display = '');
+                    return;
+                }
+
+                let hasMatch = false;
+                acc.querySelectorAll('.row').forEach(row => {
                     const match = row.innerText.toLowerCase().includes(q);
                     row.style.display = match ? 'flex' : 'none';
-                    if (match) visibleInGroup++;
+                    if (match) hasMatch = true;
                 });
-                group.style.display = visibleInGroup > 0 ? 'block' : 'none';
+
+                acc.querySelectorAll('.sub-folder').forEach(sf => {
+                    const visibleChild = Array.from(sf.querySelectorAll('.row')).some(r => r.style.display !== 'none');
+                    sf.style.display = visibleChild ? 'block' : 'none';
+                });
+
+                acc.style.display = hasMatch ? 'block' : 'none';
+                if (hasMatch) acc.classList.add('open');
             });
         }
     </script>
