@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kho Bộ Cài & Công Cụ CUKCUK</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card: #1e293b;
+            --card-sub: #162032;
+            --text: #f8fafc;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --mark-bg: rgba(250, 204, 21, 0.14);
+            --mark-border: #eab308;
+            --mark-text: #fde047;
+            --border: #334155;
+        }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 2rem 1rem;
+            display: flex;
+            justify-content: center;
+        }
+        .container { max-width: 820px; width: 100%; }
+        h1 { text-align: center; margin: 0 0 0.4rem; color: var(--accent); font-size: 1.7rem; }
+        .sub { text-align: center; color: var(--muted); margin: 0 0 1.5rem; font-size: 0.95rem; }
+        .search-box {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-size: 1rem;
+            box-sizing: border-box;
+            margin-bottom: 1.5rem;
+            outline: none;
+        }
+        .search-box:focus { border-color: var(--accent); }
+        .group {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 1.1rem;
+            margin-bottom: 1.25rem;
+        }
+        .group-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin: 0 0 0.85rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .list { display: grid; gap: 0.6rem; }
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            background: var(--card-sub);
+            border: 1px solid #273549;
+            border-radius: 10px;
+            padding: 0.75rem 1rem;
+            text-decoration: none;
+            color: var(--text);
+            transition: 0.18s ease;
+        }
+        .row:hover { border-color: var(--accent); transform: translateX(3px); }
+        .name { font-weight: 500; font-size: 0.96rem; }
+        .slot-tag {
+            font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+            font-size: 0.78rem;
+            background: var(--mark-bg);
+            color: var(--mark-text);
+            border: 1px dashed var(--mark-border);
+            padding: 0.28rem 0.55rem;
+            border-radius: 6px;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📦 Kho Tài Nguyên CUKCUK</h1>
+        <p class="sub">Gõ từ khóa để lọc nhanh bộ cài, driver, tool tối ưu hoặc UltraViewer Mac</p>
+        <input type="text" id="search" class="search-box" placeholder="🔍 Tìm theo tên: R160, R162, SQL, Xprinter, POS_Optimizer, MacViewer..." oninput="filterRows()">
+
+        <!-- 1. CUKCUK APP -->
+        <section class="group">
+            <h2 class="group-title">1. CukCuk App</h2>
+            <div class="list">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> CUKCUK chấm công]" target="_blank" class="row">
+                    <span class="name">📁 CUKCUK chấm công</span>
+                    <span class="slot-tag">ĐIỀN LINK: CUKCUK chấm công</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> R160]" target="_blank" class="row">
+                    <span class="name">📁 R160</span>
+                    <span class="slot-tag">ĐIỀN LINK: R160</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> R162]" target="_blank" class="row">
+                    <span class="name">📁 R162</span>
+                    <span class="slot-tag">ĐIỀN LINK: R162</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> MISA SQL Installer.zip]" target="_blank" class="row">
+                    <span class="name">🗜️ MISA SQL Installer.zip</span>
+                    <span class="slot-tag">ĐIỀN LINK: MISA SQL Installer.zip</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. DRIVER MÁY IN -->
+        <section class="group">
+            <h2 class="group-title">2. Driver máy in</h2>
+            <div class="list">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Dự Phòng]" target="_blank" class="row">
+                    <span class="name">📁 Dự Phòng</span>
+                    <span class="slot-tag">ĐIỀN LINK: Dự Phòng</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Driver G-printer.exe]" target="_blank" class="row">
+                    <span class="name">⚙️ Driver G-printer.exe</span>
+                    <span class="slot-tag">ĐIỀN LINK: Driver G-printer.exe</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Hoa don Xprinter.exe]" target="_blank" class="row">
+                    <span class="name">⚙️ Hoa don Xprinter.exe</span>
+                    <span class="slot-tag">ĐIỀN LINK: Hoa don Xprinter.exe</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> HungThinhPOS-DriverTool.zip]" target="_blank" class="row">
+                    <span class="name">🗜️ HungThinhPOS-DriverTool.zip</span>
+                    <span class="slot-tag">ĐIỀN LINK: HungThinhPOS-DriverTool.zip</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> Tem Xprinter]" target="_blank" class="row">
+                    <span class="name">📁 Tem Xprinter</span>
+                    <span class="slot-tag">ĐIỀN LINK: Tem Xprinter</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. TỐI ƯU WINDOW -->
+        <section class="group">
+            <h2 class="group-title">3. Tối ưu Window</h2>
+            <div class="list">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> optimizerDuck-Windows-x64-2.29.0.exe]" target="_blank" class="row">
+                    <span class="name">⚙️ optimizerDuck-Windows-x64-2.29.0.exe</span>
+                    <span class="slot-tag">ĐIỀN LINK: optimizerDuck-Windows-x64-2.29.0.exe</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> POS_Optimizer_v5.1.exe]" target="_blank" class="row">
+                    <span class="name">⚙️ POS_Optimizer_v5.1.exe</span>
+                    <span class="slot-tag">ĐIỀN LINK: POS_Optimizer_v5.1.exe</span>
+                </a>
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> POS_Optimizer_v5.1.zip]" target="_blank" class="row">
+                    <span class="name">🗜️ POS_Optimizer_v5.1.zip</span>
+                    <span class="slot-tag">ĐIỀN LINK: POS_Optimizer_v5.1.zip</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 4. ULTRAVIEW CHO MACBOOK -->
+        <section class="group">
+            <h2 class="group-title">4. Ultraview cho Macbook</h2>
+            <div class="list">
+                <a href="[ĐIỀN LINK TẠI ĐÂY -> MacViewer.dmg]" target="_blank" class="row">
+                    <span class="name">💿 MacViewer.dmg</span>
+                    <span class="slot-tag">ĐIỀN LINK: MacViewer.dmg</span>
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        function filterRows() {
+            const q = document.getElementById('search').value.trim().toLowerCase();
+            document.querySelectorAll('.group').forEach(group => {
+                let visibleInGroup = 0;
+                group.querySelectorAll('.row').forEach(row => {
+                    const match = row.innerText.toLowerCase().includes(q);
+                    row.style.display = match ? 'flex' : 'none';
+                    if (match) visibleInGroup++;
+                });
+                group.style.display = visibleInGroup > 0 ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
+```[cite: 2, 3, 4, 5]
+
+---
+
+### Cách điền link & kiểm tra nhanh
+
+<Steps>
+  <Step subtitle="Cho từng mục đánh dấu" title="Lấy link chuẩn từ Google Drive">
+    Chuột phải vào từng file hoặc thư mục con trên Google Drive > chọn **Chia sẻ** > **Sao chép đường liên kết**, đảm bảo phần **Quyền truy cập chung** đang là **Bất kỳ ai có đường liên kết** (hoặc phạm vi người dùng ông muốn chia sẻ).
+    *Verification:* Dán link vào một cửa sổ trình duyệt ẩn danh và thấy mở được đúng file hoặc thư mục đó mà không bị chặn quyền truy cập.
+  </Step>
+  <Step subtitle="Dùng Ctrl + H để tránh sót" title="Thay thế toàn bộ dấu đánh dấu trong index.html">
+    Mở `index.html` bằng trình soạn thảo code hoặc Notepad, bấm `Ctrl + H` để tìm từng cụm `[ĐIỀN LINK TẠI ĐÂY -> ...]` và dán link Drive thật vào giữa cặp dấu ngoặc kép của thuộc tính `href="..."`.
+    *Verification:* Bấm `Ctrl + F` tìm từ khóa `ĐIỀN LINK TẠI ĐÂY` và thấy kết quả trả về là `0` khớp.
+  </Step>
+  <Step subtitle="Kiểm tra giao diện và tìm kiếm" title="Mở file trực tiếp trên trình duyệt trước khi up Netlify">
+    Nhấp đúp vào file `index.html` để mở bằng Chrome, thử gõ chữ `Xprinter` hoặc `R162` vào ô tìm kiếm rồi bấm thử một nút link.
+    *Verification:* Ô tìm kiếm lọc đúng dòng tương ứng và bấm link mở sang đúng trang Google Drive.
+  </Step>
+</Steps>
+
+**Góc nhìn thực tế:** Trong mục `Tối ưu Window` có cả `POS_Optimizer_v5.1.exe` và `POS_Optimizer_v5.1.zip`[cite: 4]. Nếu hai file này là cùng một bản chỉ khác dạng nén, ông nên ghi chú rõ cái nào là bản giải nén chạy ngay và cái nào là file nén chống chặn trình duyệt/antivirus để người dùng đỡ tải nhầm cả hai.
+
+<ElicitationsGroup message="Nếu ông muốn làm tiếp phần này nhanh hơn:">
+  <Elicitation label="Bỏ nhãn đánh dấu" query="Giúp tôi xóa toàn bộ thẻ đánh dấu ĐIỀN LINK trên giao diện web để bản xuất ra trông gọn sạch hơn."/>
+  <Elicitation label="Thêm ghi chú từng file" query="Thêm dòng ghi chú ngắn mô tả công dụng cho từng file trong 4 mục này giúp tôi."/>
+  <Elicitation label="Kiểm tra khi bị chặn link" query="Nếu người dùng bấm vào link file .exe hoặc .zip trên Drive mà bị cảnh báo không quét được virus thì xử lý sao?"/>
+</ElicitationsGroup>
+
+<FollowUp label="Want me to add the remaining 3 folders from your first Drive list too?" query="Yes, add the remaining 3 folders from my first Drive list (Mẫu in bill thanh toán, SQL, and Sửa lỗi & xoá cache) into this HTML portal with link placeholders."/>
