@@ -120,6 +120,8 @@
 
         * { box-sizing: border-box; }
 
+        html { scroll-behavior: smooth; }
+
         body {
             font-family: 'Inter', system-ui, -apple-system, sans-serif;
             background-color: var(--bg-base);
@@ -128,7 +130,7 @@
                 radial-gradient(circle at 88% 18%, var(--bg-grad-2), transparent 36%);
             color: var(--text-primary);
             margin: 0;
-            padding: 1.75rem 1rem 4rem;
+            padding: 1.75rem 1rem 4.5rem;
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -143,17 +145,19 @@
             flex-direction: column;
         }
 
-        /* Top Bar & Theme Switcher */
+        /* Top Bar Controls */
         .top-bar {
             display: flex;
-            justify-content: flex-end;
-            margin-bottom: 0.75rem;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
         }
 
-        .theme-btn {
+        .ctrl-btn {
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.42rem;
             padding: 0.42rem 0.85rem;
             border-radius: 999px;
             background: var(--l1-bg);
@@ -167,7 +171,7 @@
             transition: all 0.2s ease;
         }
 
-        .theme-btn:hover {
+        .ctrl-btn:hover {
             border-color: var(--accent);
             color: var(--text-primary);
         }
@@ -229,7 +233,7 @@
 
         .search-box {
             width: 100%;
-            padding: 0.95rem 1.15rem 0.95rem 2.9rem;
+            padding: 0.95rem 2.8rem 0.95rem 2.9rem;
             border-radius: 14px;
             border: 1px solid var(--border-l1);
             background: var(--l1-bg);
@@ -245,6 +249,31 @@
         .search-box:focus {
             border-color: var(--accent);
             box-shadow: 0 0 0 3px var(--accent-glow), var(--shadow-open);
+        }
+
+        .clear-btn {
+            position: absolute;
+            right: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 26px;
+            height: 26px;
+            border-radius: 999px;
+            border: none;
+            background: var(--count-bg);
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .clear-btn:hover {
+            background: var(--accent);
+            color: var(--dl-btn-text);
         }
 
         /* ================= CẤP 1 (DANH MỤC GỐC & NÚT MỞ THẲNG) ================= */
@@ -346,7 +375,7 @@
         .meta-right {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.55rem;
             color: var(--text-secondary);
             font-size: 0.82rem;
             font-weight: 600;
@@ -374,7 +403,7 @@
             transform: rotate(90deg);
         }
 
-        /* Vùng chứa Cấp 2: Lùi vào + đường dẫn cây thư mục màu xanh */
+        /* Vùng chứa Cấp 2 */
         .body-l1 {
             display: none;
             background: var(--body-l1-bg);
@@ -443,7 +472,7 @@
             color: var(--accent-l2);
         }
 
-        /* Vùng chứa Cấp 3: Lùi sâu thêm + đường dẫn nét đứt màu tím */
+        /* Vùng chứa Cấp 3 */
         .body-l2 {
             display: none;
             background: var(--body-l2-bg);
@@ -463,7 +492,7 @@
             gap: 0.55rem;
         }
 
-        /* ================= THẺ FILE TẢI (CẤP 2 TRỰC TIẾP & CẤP 3) ================= */
+        /* ================= THẺ FILE TẢI ================= */
         .file-row {
             display: flex;
             justify-content: space-between;
@@ -507,7 +536,7 @@
         .file-actions {
             display: flex;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.5rem;
             flex-shrink: 0;
         }
 
@@ -524,6 +553,34 @@
         .ext-zip { background: var(--zip-bg); color: var(--zip-color); border: 1px solid var(--zip-border); }
         .ext-dmg { background: var(--dmg-bg); color: var(--dmg-color); border: 1px solid var(--dmg-border); }
         .ext-dir { background: var(--dir-bg); color: var(--dir-color); border: 1px solid var(--dir-border); }
+
+        .copy-link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.25rem;
+            padding: 0.36rem 0.55rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-l2);
+            background: var(--count-bg);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .copy-link-btn:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+        }
+
+        .copy-link-btn.copied {
+            border-color: #10b981;
+            background: rgba(16, 185, 129, 0.14);
+            color: #10b981;
+        }
 
         .dl-btn {
             display: inline-flex;
@@ -557,26 +614,44 @@
             padding-top: 1.35rem;
             border-top: 1px solid var(--border-l1);
             text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.9rem;
+        }
+
+        .drive-tip {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin: 0;
+            line-height: 1.45;
         }
 
         .author-card {
             display: inline-flex;
-            flex-wrap: wrap;
+            flex-direction: column;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
-            padding: 0.6rem 1.15rem;
-            border-radius: 999px;
+            gap: 0.25rem;
+            padding: 0.75rem 1.5rem;
+            border-radius: 16px;
+            line-height: 1.4;
             background: var(--l1-bg);
             border: 1px solid var(--border-l1);
             box-shadow: var(--shadow-card);
-            font-size: 0.85rem;
             color: var(--text-secondary);
         }
 
         .author-name {
-            font-weight: 700;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 0.03em;
             color: var(--accent);
+        }
+
+        .author-role {
+            font-size: 0.8rem;
+            font-weight: 500;
         }
 
         @keyframes fadeSlide {
@@ -591,15 +666,18 @@
             .body-l2 { padding: 0.7rem 0.65rem; }
             .tree-l3 { margin-left: 0.35rem; padding-left: 0.7rem; }
             .file-row, .direct-l1 { flex-direction: column; align-items: flex-start; }
-            .file-actions, .direct-l1 .meta-right { width: 100%; justify-content: space-between; margin-top: 0.25rem; }
-            .author-card { border-radius: 14px; padding: 0.75rem 1rem; }
+            .file-actions, .direct-l1 .meta-right { width: 100%; justify-content: flex-end; margin-top: 0.25rem; }
         }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="top-bar">
-            <button type="button" id="themeToggle" class="theme-btn" onclick="cycleTheme()" title="Chuyển chế độ giao diện">
+            <button type="button" id="expandAllBtn" class="ctrl-btn" onclick="toggleAllNodes()">
+                <span id="expandAllIcon">📂</span>
+                <span id="expandAllLabel">Mở tất cả</span>
+            </button>
+            <button type="button" id="themeToggle" class="ctrl-btn" onclick="cycleTheme()" title="Chuyển chế độ giao diện">
                 <span id="themeIcon">🌓</span>
                 <span id="themeLabel">Theo hệ thống</span>
             </button>
@@ -618,7 +696,8 @@
             <span class="search-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input type="text" id="search" class="search-box" placeholder="Tìm nhanh: R162, CUKCUK.SERVER, HRM, Xprinter, G-printer, POS_Optimizer, SQL, MacViewer..." oninput="filterTree()">
+            <input type="text" id="search" class="search-box" placeholder="Tìm nhanh (bấm /): R162, CUKCUK.SERVER, HRM, Xprinter, G-printer, POS_Optimizer..." oninput="filterTree()">
+            <button type="button" id="clearSearch" class="clear-btn" onclick="clearSearchInput()" title="Xóa tìm kiếm">✕</button>
         </div>
 
         <main id="tree">
@@ -649,7 +728,11 @@
                                 <div class="tree-l3">
                                     <a href="https://drive.google.com/file/d/1j1eEjhKRolLjR4exW_QjfS3XiRWVzVGN/view?usp=sharing" target="_blank" rel="noopener" class="file-row">
                                         <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUKHRM_Setup_RC2.2.exe</span></span>
-                                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                                        <span class="file-actions">
+                                            <span class="ext-tag ext-exe">EXE</span>
+                                            <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                            <span class="dl-btn">Tải về ↗</span>
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -667,12 +750,20 @@
                             <div class="body-l2">
                                 <div class="tree-l3">
                                     <a href="https://drive.google.com/file/d/11Yv7BwKqmpR9zSx5I3fZXpLnzPK8bKd2/view?usp=sharing" target="_blank" rel="noopener" class="file-row">
-                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.SERVER</span></span>
-                                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK MÁY CHỦ</span></span>
+                                        <span class="file-actions">
+                                            <span class="ext-tag ext-exe">EXE</span>
+                                            <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                            <span class="dl-btn">Tải về ↗</span>
+                                        </span>
                                     </a>
                                     <a href="https://drive.google.com/file/d/1z58ScsEZTLesYXoAWTuIzItI-U7PKlJ9/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
-                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK.VN_Setup</span></span>
-                                        <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                                        <span class="file-left"><span>⚙️</span> <span class="file-name">CUKCUK BÁN HÀNG</span></span>
+                                        <span class="file-actions">
+                                            <span class="ext-tag ext-exe">EXE</span>
+                                            <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                            <span class="dl-btn">Tải về ↗</span>
+                                        </span>
                                     </a>
                                 </div>
                             </div>
@@ -681,7 +772,11 @@
                         <!-- File Cấp 2 trực tiếp: MISA SQL Installer.zip -->
                         <a href="https://drive.google.com/file/d/1iCyI88bSu6IefJcEb0P8wV8z58n6n3o6/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>🗜️</span> <span class="file-name">MISA SQL Installer.zip</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-zip">ZIP</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-zip">ZIP</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                     </div>
                 </div>
@@ -703,19 +798,35 @@
                     <div class="tree-l2">
                         <a href="https://drive.google.com/file/d/121z7dUi-MrqNodEnWxLsnv1JFQs0rt5a/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in hóa đơn Xprinter</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-exe">EXE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                         <a href="https://drive.google.com/file/d/1covB4Xw6ZqcAL7oUscT7ZlhjIoJ9GYlV/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in tem nhãn Xprinter</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-exe">EXE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                         <a href="https://drive.google.com/file/d/1jGDWp_LAtXEKKOLWqOe1gJFYPqJ6zaqZ/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>⚙️</span> <span class="file-name">Driver máy in G-printer</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-exe">EXE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                         <a href="https://drive.google.com/drive/folders/1ppNAFsffxgC5utiUocELBIuod1USlUaW?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>📂</span> <span class="file-name">Dự Phòng</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-dir">DRIVE</span><span class="dl-btn">Mở ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-dir">DRIVE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Mở ↗</span>
+                            </span>
                         </a>
                     </div>
                 </div>
@@ -737,11 +848,19 @@
                     <div class="tree-l2">
                         <a href="https://drive.google.com/file/d/1h854d2Z2_moYDfGxLGVlv1h6SUrxCZO_/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>⚙️</span> <span class="file-name">optimizerDuck-Windows-x64-2.29.0.exe</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-exe">EXE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                         <a href="https://drive.google.com/file/d/10-ytTGGzLv7AqvB43d1pL-mYV2RdCDRh/view?usp=drive_link" target="_blank" rel="noopener" class="file-row">
                             <span class="file-left"><span>⚙️</span> <span class="file-name">POS_Optimizer_v5.1.exe</span></span>
-                            <span class="file-actions"><span class="ext-tag ext-exe">EXE</span><span class="dl-btn">Tải về ↗</span></span>
+                            <span class="file-actions">
+                                <span class="ext-tag ext-exe">EXE</span>
+                                <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
+                                <span class="dl-btn">Tải về ↗</span>
+                            </span>
                         </a>
                     </div>
                 </div>
@@ -757,6 +876,7 @@
                 </span>
                 <span class="meta-right">
                     <span class="ext-tag ext-dir">DRIVE</span>
+                    <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
                     <span class="dl-btn">Mở ↗</span>
                 </span>
             </a>
@@ -771,6 +891,7 @@
                 </span>
                 <span class="meta-right">
                     <span class="ext-tag ext-dir">DRIVE</span>
+                    <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
                     <span class="dl-btn">Mở ↗</span>
                 </span>
             </a>
@@ -785,6 +906,7 @@
                 </span>
                 <span class="meta-right">
                     <span class="ext-tag ext-dir">DRIVE</span>
+                    <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
                     <span class="dl-btn">Mở ↗</span>
                 </span>
             </a>
@@ -800,6 +922,7 @@
                 </span>
                 <span class="meta-right">
                     <span class="ext-tag ext-dmg">DMG</span>
+                    <button type="button" class="copy-link-btn" onclick="copyLink(event, this)" title="Sao chép link">📋</button>
                     <span class="dl-btn">Tải về ↗</span>
                 </span>
             </a>
@@ -810,6 +933,7 @@
         </div>
 
         <footer class="author-footer">
+            <p class="drive-tip">💡 Mẹo: Với file cài đặt <strong>.exe</strong> trên Google Drive, nếu hiện thông báo không quét được vi-rút, hãy bấm <strong>"Vẫn tải xuống"</strong> để tiếp tục.</p>
             <div class="author-card" style="flex-direction: column; gap: 0.25rem; border-radius: 16px; padding: 0.75rem 1.5rem; line-height: 1.4;">
                 <span class="author-name" style="font-size: 0.92rem; letter-spacing: 0.03em;">✨PHẠM NGỌC THẠCH✨</span>
                 <span style="font-size: 0.8rem; font-weight: 500;">ONB GPBL HCM - Đẹp trai nhất Misa</span>
@@ -818,6 +942,7 @@
     </div>
 
     <script>
+        /* ========== THEME SWITCHER ========== */
         const themeMedia = window.matchMedia('(prefers-color-scheme: dark)');
 
         function applyTheme(mode) {
@@ -856,10 +981,61 @@
 
         applyTheme(localStorage.getItem('cukcuk-theme') || 'auto');
 
+        /* ========== ACCORDION + AUTO CENTER SCROLL ========== */
         function toggleNode(btn) {
-            btn.parentElement.classList.toggle('open');
+            const container = btn.parentElement;
+            const willOpen = !container.classList.contains('open');
+            container.classList.toggle('open');
+            syncExpandAllButton();
+
+            if (willOpen) {
+                requestAnimationFrame(() => {
+                    const rect = container.getBoundingClientRect();
+                    const viewH = window.innerHeight;
+                    if (rect.height < viewH * 0.78) {
+                        container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    } else {
+                        const top = window.scrollY + rect.top - 24;
+                        window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+                    }
+                });
+            }
         }
 
+        function toggleAllNodes() {
+            const allNodes = document.querySelectorAll('.acc-l1, .acc-l2');
+            const anyClosed = Array.from(allNodes).some(n => !n.classList.contains('open'));
+            allNodes.forEach(n => {
+                if (anyClosed) n.classList.add('open');
+                else n.classList.remove('open');
+            });
+            syncExpandAllButton();
+        }
+
+        function syncExpandAllButton() {
+            const allNodes = document.querySelectorAll('.acc-l1, .acc-l2');
+            const allOpen = Array.from(allNodes).every(n => n.classList.contains('open'));
+            document.getElementById('expandAllIcon').textContent = allOpen ? '📁' : '📂';
+            document.getElementById('expandAllLabel').textContent = allOpen ? 'Thu gọn tất cả' : 'Mở tất cả';
+        }
+
+        /* ========== QUICK COPY LINK ========== */
+        function copyLink(e, btn) {
+            e.preventDefault();
+            e.stopPropagation();
+            const link = btn.closest('a').href;
+            navigator.clipboard.writeText(link).then(() => {
+                const orig = btn.textContent;
+                btn.textContent = 'Đã chép ✓';
+                btn.classList.add('copied');
+                setTimeout(() => {
+                    btn.textContent = orig;
+                    btn.classList.remove('copied');
+                }, 1600);
+            });
+        }
+
+        /* ========== SEARCH & SHORTCUTS ========== */
         function norm(str) {
             return str
                 .toLowerCase()
@@ -868,8 +1044,28 @@
                 .replace(/đ/g, 'd');
         }
 
+        function clearSearchInput() {
+            const input = document.getElementById('search');
+            input.value = '';
+            filterTree();
+            input.focus();
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === '/' && document.activeElement.tagName !== 'INPUT') {
+                e.preventDefault();
+                document.getElementById('search').focus();
+            } else if (e.key === 'Escape' && document.activeElement.id === 'search') {
+                clearSearchInput();
+            }
+        });
+
         function filterTree() {
-            const q = norm(document.getElementById('search').value.trim());
+            const rawVal = document.getElementById('search').value;
+            const clearBtn = document.getElementById('clearSearch');
+            clearBtn.style.display = rawVal.length > 0 ? 'flex' : 'none';
+
+            const q = norm(rawVal.trim());
             let totalVisible = 0;
 
             document.querySelectorAll('.acc-l1').forEach(l1 => {
@@ -936,6 +1132,7 @@
                 if (match) totalVisible++;
             });
 
+            syncExpandAllButton();
             document.getElementById('emptyState').style.display = totalVisible === 0 ? 'block' : 'none';
         }
     </script>
