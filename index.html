@@ -455,7 +455,7 @@
             <span class="search-icon">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
             </span>
-            <input type="text" id="search" class="search-box" placeholder="Tìm nhanh: CUKCUK.SERVER, HRM, Xprinter, G-printer, POS_Optimizer, SQL, MacViewer..." oninput="filterTree()">
+            <input type="text" id="search" class="search-box" placeholder="Tìm nhanh: R162, CUKCUK.SERVER, HRM, Xprinter, G-printer, POS_Optimizer, SQL, MacViewer..." oninput="filterTree()">
         </div>
 
         <main id="tree">
@@ -652,8 +652,16 @@
             btn.parentElement.classList.toggle('open');
         }
 
+        function norm(str) {
+            return str
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/đ/g, 'd');
+        }
+
         function filterTree() {
-            const q = document.getElementById('search').value.trim().toLowerCase();
+            const q = norm(document.getElementById('search').value.trim());
             let totalVisible = 0;
 
             document.querySelectorAll('.acc-l1').forEach(l1 => {
@@ -669,15 +677,21 @@
                     return;
                 }
 
-                let l1Match = false;
+                const l1TitleMatch = norm(l1.querySelector('.btn-l1 .l1-left').innerText).includes(q);
+                let l1Match = l1TitleMatch;
 
+                // Kiểm tra các thư mục con Cấp 2
                 l1.querySelectorAll('.acc-l2').forEach(l2 => {
-                    let l2Match = false;
+                    const l2TitleMatch = norm(l2.querySelector('.btn-l2 .l2-left').innerText).includes(q);
+                    let l2Match = l1TitleMatch || l2TitleMatch;
+
                     l2.querySelectorAll('.file-row').forEach(row => {
-                        const match = row.querySelector('.file-name').innerText.toLowerCase().includes(q);
-                        row.style.display = match ? 'flex' : 'none';
-                        if (match) l2Match = true;
+                        const fileMatch = norm(row.querySelector('.file-name').innerText).includes(q);
+                        const showRow = l1TitleMatch || l2TitleMatch || fileMatch;
+                        row.style.display = showRow ? 'flex' : 'none';
+                        if (fileMatch) l2Match = true;
                     });
+
                     l2.style.display = l2Match ? 'block' : 'none';
                     if (l2Match) {
                         l2.classList.add('open');
@@ -687,10 +701,12 @@
                     }
                 });
 
+                // Kiểm tra các file nằm trực tiếp ở Cấp 2
                 l1.querySelectorAll('.tree-l2 > .file-row').forEach(row => {
-                    const match = row.querySelector('.file-name').innerText.toLowerCase().includes(q);
-                    row.style.display = match ? 'flex' : 'none';
-                    if (match) l1Match = true;
+                    const fileMatch = norm(row.querySelector('.file-name').innerText).includes(q);
+                    const showRow = l1TitleMatch || fileMatch;
+                    row.style.display = showRow ? 'flex' : 'none';
+                    if (fileMatch) l1Match = true;
                 });
 
                 l1.style.display = l1Match ? 'block' : 'none';
@@ -708,7 +724,7 @@
                     totalVisible++;
                     return;
                 }
-                const text = card.querySelector('.l1-title-wrap').innerText.toLowerCase();
+                const text = norm(card.querySelector('.l1-title-wrap').innerText);
                 const match = text.includes(q);
                 card.style.display = match ? 'flex' : 'none';
                 if (match) totalVisible++;
